@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: testing-system
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/testing}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate.format_sql: true
+    show-sql: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OIDC_ISSUER:https://YOUR_TENANT.us.auth0.com/}
+
+app:
+  auth0:
+    audience: ${OIDC_AUDIENCE:https://testing-system-api}
+    roles-claim: ${OIDC_ROLES_CLAIM:https://testing-system.example.com/roles}
+  cors:
+    allowed-origin: ${CORS_ORIGIN:http://localhost:5173}
+
+logging:
+  level:
+    org.springframework.security: INFO
